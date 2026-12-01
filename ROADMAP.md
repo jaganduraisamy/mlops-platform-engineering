@@ -16,7 +16,7 @@ Dependencies are added per stage, when the stage starts.
 | Stage | Concepts | Tools |
 |---|---|---|
 | [`00_foundations`](00_foundations/README.md) | What MLOps is, how it differs from DevOps, roles, lifecycle; features, labels, train/test, overfitting, metrics | pandas, scikit-learn, pytest |
-| [`01_training`](01_training/README.md) | Baseline to gradient boosting, time-based split, hyperparameter tuning, seasonality, CPU vs GPU | scikit-learn, Prophet, Optuna |
+| [`01_training`](01_training/README.md) | Validation set, gradient boosting, hyperparameter tuning, exploring data, feature engineering, CPU vs GPU | scikit-learn, Optuna |
 
 ## B. MLOps on the laptop
 
@@ -38,7 +38,7 @@ Dependencies are added per stage, when the stage starts.
 | [`10_k8s_release`](10_k8s_release/README.md) | GitOps, canary a new model, roll back on bad metrics | Argo CD, Argo Rollouts |
 | [`11_kubeflow`](11_kubeflow/README.md) | The stage 05 loop as a Kubernetes pipeline, compared with Airflow | Kubeflow Pipelines (standalone) |
 | [`12_kserve`](12_kserve/README.md) | Serve from the registry, compare with your own API | KServe |
-| [`13_predictive_scaling`](13_predictive_scaling/README.md) | Forecast load, scale before the peak, compare with HPA alone | Prophet, HPA, k6 |
+| [`13_predictive_scaling`](13_predictive_scaling/README.md) | Seasonality, forecast load, scale before the peak, compare with HPA alone | Prophet, HPA, k6 |
 
 ## D. Cloud (optional)
 
@@ -61,6 +61,7 @@ An extension: MLOps does not require an LLM. May later move to a separate AI age
 ## Not covered
 
 - Deep learning and GPU training practice
+- A survey of model families: may become a separate repo
 - Full Kubeflow platform (notebooks, dashboard, Katib): heavy for a laptop
 - Paid or account-bound products, apart from the optional cloud stage
 - Service mesh, Vault, chaos testing: platform topics
