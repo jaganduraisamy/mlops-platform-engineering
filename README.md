@@ -1,4 +1,4 @@
-# mlops-learning-lab
+# mlops-platform-engineering
 
 Learning MLOps from the basics, with open-source tools: build a model, then run it, from laptop to a local Kubernetes cluster. Plan: [ROADMAP.md](ROADMAP.md).
 
