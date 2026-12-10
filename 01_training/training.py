@@ -134,6 +134,13 @@ def main() -> None:
     print(f"validation MAE  tuned    {score(train_model(train, **best), val):6.1f}")
     print(f"best settings: {best}")
 
+    # Tune again with rush_hour. Adding it to FEATURES makes train_model/score use it.
+    train, val, test = add_features(train), add_features(val), add_features(test)
+    FEATURES.append("rush_hour")
+    best = tune(train, val)
+    print(f"validation MAE  tuned + rush_hour {score(train_model(train, **best), val):6.1f}")
+    print(f"best settings: {best}")
+
     # Look at this only after you have finished choosing.
     print(f"test MAE        final    {final_score(train, val, test, best):6.1f}")
 
