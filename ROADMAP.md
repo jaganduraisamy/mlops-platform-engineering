@@ -22,7 +22,7 @@ Dependencies are added per stage, when the stage starts.
 
 | Stage | Concepts | Tools |
 |---|---|---|
-| [`02_data`](02_data/README.md) | Ingestion, ETL, data lake layout, cleaning, data validation, versioning | pandas, Great Expectations, DVC, pytest |
+| [`02_data`](02_data/README.md) | Ingestion, ETL, raw and clean layers, cleaning, data validation, versioning | pandas, Great Expectations, DVC, pytest |
 | [`03_registry`](03_registry/README.md) | Experiments, artifacts, model versions, promotion, rollback | MLflow |
 | [`04_serving`](04_serving/README.md) | Online vs batch, version upgrades, load test | FastAPI, Docker, k6 |
 | [`05_pipelines`](05_pipelines/README.md) | Orchestration, CI, CD, continuous training, promote only if better, full loop end to end | Airflow, GitHub Actions |
