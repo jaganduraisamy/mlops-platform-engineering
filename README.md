@@ -27,3 +27,9 @@ source .venv/bin/activate
 ```bash
 pip install -r 00_foundations/requirements.txt
 ```
+
+Later stages add their own tools:
+
+- Stage 04 needs Docker and [k6](https://k6.io) installed on your machine (`brew install k6`).
+- Stage 05 runs Airflow in a second environment, `.venv-airflow`, because its packages conflict with the project's. The README of the stage has the steps.
+- The CI workflow in `.github/workflows/ci.yml` runs the stage tests on GitHub.

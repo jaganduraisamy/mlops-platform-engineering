@@ -1,0 +1,40 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:  # lets you start it by hand from the Actions tab
+
+jobs:
+  test:  # CI: every change must keep the tests green
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: pip install -r 05_pipelines/requirements.txt
+      - name: Download the raw data
+        run: python 00_foundations/download_data.py
+      - name: Test
+        run: pytest 01_training 02_data 03_registry 04_serving 05_pipelines
+
+  build-image:  # CD: build the serving image. Started by hand only, because it trains a model first.
+    if: github.event_name == 'workflow_dispatch'
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r 05_pipelines/requirements.txt
+      - run: python 00_foundations/download_data.py
+      - name: Run the pipeline (clean, validate, train, gate, export)
+        run: python 05_pipelines/pipeline.py run
+      - name: Build the serving image
+        run: docker build -t bike-api:${{ github.sha }} 04_serving

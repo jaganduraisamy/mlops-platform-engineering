@@ -10,3 +10,5 @@ mlartifacts/
 mlruns/
 04_serving/model/
 predictions.csv
+05_pipelines/airflow_home/
+.venv-airflow/
