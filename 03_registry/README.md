@@ -30,7 +30,7 @@ Older MLflow used fixed stages (Staging, Production). Aliases replaced them.
 
 ## Where things are stored
 
-`TRACKING_URI = "sqlite:///mlflow.db"`: run records and the registry live in `mlflow.db`, in the folder you run from. Saved models go in `mlartifacts/`. Both are git-ignored. Run everything from the repo root so the files are always in the same place. Later stages replace this with an MLflow server on Kubernetes (stage 09).
+`TRACKING_URI = "sqlite:///mlflow.db"`: run records and the registry live in `mlflow.db`, in the folder you run from. Saved models go in `mlruns/`. Both are git-ignored. Run everything from the repo root so the files are always in the same place. Later stages replace this with an MLflow server on Kubernetes (stage 09).
 
 ## Exercise
 

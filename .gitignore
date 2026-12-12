@@ -8,3 +8,5 @@ __pycache__/
 data/**/*.csv
 mlartifacts/
 mlruns/
+04_serving/model/
+predictions.csv
