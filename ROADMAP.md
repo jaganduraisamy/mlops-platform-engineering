@@ -27,7 +27,7 @@ Dependencies are added per stage, when the stage starts.
 | [`04_serving`](04_serving/README.md) | Online vs batch, version upgrades, load test | FastAPI, Docker, k6 |
 | [`05_pipelines`](05_pipelines/README.md) | Orchestration, CI, CD, continuous training, promote only if better, full loop end to end | Airflow, GitHub Actions |
 | [`06_monitoring`](06_monitoring/README.md) | Latency, errors, data drift, model drift, alerts, runbook | Prometheus, Grafana |
-| [`07_features_streaming`](07_features_streaming/README.md) | Feature store, streaming data, data too big for one machine | Feast, Kafka, Spark |
+| [`07_features_streaming`](07_features_streaming/README.md) | Feature store, training/serving skew, streaming data | Feast, Redis, Kafka, Docker Compose |
 | [`08_governance`](08_governance/README.md) | Access, secrets, privacy, retention, lineage, model card, GDPR, HIPAA, PCI | Notes and checks |
 
 ## C. Kubernetes (local kind cluster)

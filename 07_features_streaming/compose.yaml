@@ -1,0 +1,15 @@
+# Stage 07 services. From this folder:
+#   docker-compose up -d            start Kafka and Redis
+#   docker-compose down             stop and remove everything
+name: mlops-features
+
+services:
+  kafka:
+    image: apache/kafka:4.3.2   # one broker; the image's defaults are enough for one machine
+    ports:
+      - "127.0.0.1:9092:9092"
+
+  redis:
+    image: redis:8.12.2-alpine  # Feast's online store
+    ports:
+      - "127.0.0.1:6379:6379"

@@ -12,3 +12,5 @@ mlruns/
 predictions.csv
 05_pipelines/airflow_home/
 .venv-airflow/
+.venv-07/
+data/feast/

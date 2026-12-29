@@ -1,0 +1,5 @@
+pandas<3  # Feast does not support pandas 3 yet, so this stage has its own venv
+feast[redis]==0.69.0
+kafka-python==3.0.13
+pytest==9.2.0
+numpy<2.5  # 2.5 makes this pandas 2 print deprecation warnings
