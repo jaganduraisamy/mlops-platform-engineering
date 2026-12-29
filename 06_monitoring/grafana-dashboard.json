@@ -1,0 +1,218 @@
+{
+ "uid": "bike-monitoring",
+ "title": "Bike model monitoring",
+ "schemaVersion": 39,
+ "refresh": "5s",
+ "time": {
+  "from": "now-15m",
+  "to": "now"
+ },
+ "panels": [
+  {
+   "id": 1,
+   "type": "row",
+   "title": "Service layer: is the API working?",
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 1
+   }
+  },
+  {
+   "id": 2,
+   "title": "Traffic: predictions per second by status",
+   "type": "timeseries",
+   "gridPos": {
+    "x": 0,
+    "y": 1,
+    "w": 8,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "reqps"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum by (status) (rate(api_requests_total{path=\"/predict\"}[1m]))",
+     "legendFormat": "{{status}}"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "title": "Errors: share of 4xx and 5xx",
+   "type": "timeseries",
+   "gridPos": {
+    "x": 8,
+    "y": 1,
+    "w": 8,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percentunit",
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "red",
+        "value": 0.01
+       }
+      ]
+     },
+     "custom": {
+      "thresholdsStyle": {
+       "mode": "line"
+      }
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "(sum(rate(api_requests_total{path=\"/predict\",status=~\"4..\"}[1m])) or vector(0)) / sum(rate(api_requests_total{path=\"/predict\"}[1m]))",
+     "legendFormat": "4xx"
+    },
+    {
+     "refId": "B",
+     "expr": "(sum(rate(api_requests_total{path=\"/predict\",status=~\"5..\"}[1m])) or vector(0)) / sum(rate(api_requests_total{path=\"/predict\"}[1m]))",
+     "legendFormat": "5xx"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "title": "Latency: p95 of /predict",
+   "type": "timeseries",
+   "gridPos": {
+    "x": 16,
+    "y": 1,
+    "w": 8,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s",
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "red",
+        "value": 0.2
+       }
+      ]
+     },
+     "custom": {
+      "thresholdsStyle": {
+       "mode": "line"
+      }
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "histogram_quantile(0.95, sum by (le) (rate(api_request_seconds_bucket{path=\"/predict\"}[1m])))",
+     "legendFormat": "p95"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "type": "row",
+   "title": "Model layer: are the answers still good?",
+   "gridPos": {
+    "x": 0,
+    "y": 9,
+    "w": 24,
+    "h": 1
+   }
+  },
+  {
+   "id": 6,
+   "title": "Data drift: PSI per input (above 0.25 = shifted)",
+   "type": "timeseries",
+   "gridPos": {
+    "x": 0,
+    "y": 10,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "red",
+        "value": 0.25
+       }
+      ]
+     },
+     "custom": {
+      "thresholdsStyle": {
+       "mode": "line"
+      }
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "model_psi",
+     "legendFormat": "{{feature}}"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "title": "Model drift: average error in bikes",
+   "type": "timeseries",
+   "gridPos": {
+    "x": 12,
+    "y": 10,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "model_mae",
+     "legendFormat": "error"
+    },
+    {
+     "refId": "B",
+     "expr": "model_mae_baseline * 1.5",
+     "legendFormat": "limit (1.5 x baseline)"
+    }
+   ]
+  }
+ ]
+}

@@ -26,7 +26,7 @@ Dependencies are added per stage, when the stage starts.
 | [`03_registry`](03_registry/README.md) | Experiments, artifacts, model versions, promotion, rollback | MLflow |
 | [`04_serving`](04_serving/README.md) | Online vs batch, version upgrades, load test | FastAPI, Docker, k6 |
 | [`05_pipelines`](05_pipelines/README.md) | Orchestration, CI, CD, continuous training, promote only if better, full loop end to end | Airflow, GitHub Actions |
-| [`06_monitoring`](06_monitoring/README.md) | Latency, errors, data drift, model drift, SLOs, alerts, runbook | Evidently, Prometheus, Grafana, OpenTelemetry, Pyrra |
+| [`06_monitoring`](06_monitoring/README.md) | Latency, errors, data drift, model drift, alerts, runbook | Prometheus, Grafana |
 | [`07_features_streaming`](07_features_streaming/README.md) | Feature store, streaming data, data too big for one machine | Feast, Kafka, Spark |
 | [`08_governance`](08_governance/README.md) | Access, secrets, privacy, retention, lineage, model card, GDPR, HIPAA, PCI | Notes and checks |
 
@@ -34,7 +34,7 @@ Dependencies are added per stage, when the stage starts.
 
 | Stage | Concepts | Tools |
 |---|---|---|
-| [`09_k8s_deploy`](09_k8s_deploy/README.md) | MLflow and the model API on a cluster, resources, probes, autoscaling | kind, Helm, Kustomize, HPA |
+| [`09_k8s_deploy`](09_k8s_deploy/README.md) | MLflow and the model API on a cluster, resources, probes, autoscaling, traces, SLOs and error budgets | kind, Helm, Kustomize, HPA, OpenTelemetry, Pyrra |
 | [`10_k8s_release`](10_k8s_release/README.md) | GitOps, canary a new model, roll back on bad metrics | Argo CD, Argo Rollouts |
 | [`11_kubeflow`](11_kubeflow/README.md) | The stage 05 loop as a Kubernetes pipeline, compared with Airflow | Kubeflow Pipelines (standalone) |
 | [`12_kserve`](12_kserve/README.md) | Serve from the registry, compare with your own API | KServe |
