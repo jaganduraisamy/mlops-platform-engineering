@@ -94,4 +94,4 @@ The data comes from stage 00 (`data/hour.csv`).
 
 ## Not here
 
-Other model families (linear models, random forests, forecasting). Prophet comes in stage 13, where it forecasts load.
+Other model families (linear models, random forests, forecasting).

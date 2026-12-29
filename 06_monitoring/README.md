@@ -39,7 +39,7 @@ You only know a prediction was right when the true answer arrives, often much la
 
 Alert on what a user feels (errors, slowness), not on every cause (CPU at 80%). Each alert has a **severity**: a `page` wakes someone, a `ticket` waits for working hours. Every alert needs a **runbook** entry: what it means and what to do. An alert nobody knows how to act on is noise.
 
-[Pyrra](https://github.com/pyrra-dev/pyrra) turns an SLO written in a few lines of YAML into the Prometheus rules for burn-rate alerts, and shows the budget on a page. [OpenTelemetry](https://opentelemetry.io) is the vendor-neutral standard for producing metrics, **traces** (the path of one request through several services) and logs. With a single API there is little to trace, so both come back when stage 09 has several services on Kubernetes.
+[Pyrra](https://github.com/pyrra-dev/pyrra) turns an SLO written in a few lines of YAML into the Prometheus rules for burn-rate alerts, and shows the budget on a page. [OpenTelemetry](https://opentelemetry.io) is the vendor-neutral standard for producing metrics, **traces** (the path of one request through several services) and logs. With a single API there is little to trace, so neither is run in this repo.
 
 ## Exercise
 

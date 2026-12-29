@@ -133,4 +133,4 @@ Write down p95 and the error rate. Then stop the container and start it with `--
 
 ## Not here
 
-Rolling and canary releases on Kubernetes (stages 09 and 10), autoscaling, authentication, GPU serving, KServe (stage 12), monitoring the live API (stage 06).
+Rolling and canary releases on Kubernetes (stages 09 and 10), autoscaling, authentication, GPU serving, KServe, monitoring the live API (stage 06).

@@ -29,7 +29,7 @@ An **orchestrator** runs steps in order, retries them, runs them on a schedule, 
 - `retries=1` tries a failed task once more, which covers temporary problems.
 - `catchup=False` skips the days between `start_date` and now.
 
-Airflow does not do the work. It only calls `pipeline.py`. Keeping the logic in plain functions you can test (this stage has tests) and the ordering in Airflow is the design to copy. Replace Airflow with Kubeflow (stage 11) and the steps stay the same.
+Airflow does not do the work. It only calls `pipeline.py`. Keeping the logic in plain functions you can test (this stage has tests) and the ordering in Airflow is the design to copy. Replace Airflow with another orchestrator, such as Kubeflow, and the steps stay the same.
 
 A good step is **idempotent**: running it twice leaves the same result as running it once, so a retry is safe. `clean` is. `train` is not quite, since each run adds a version, which is why the gate decides what goes live.
 

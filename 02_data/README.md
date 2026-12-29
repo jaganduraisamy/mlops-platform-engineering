@@ -150,4 +150,4 @@ DVC commits in step 5 and 6 change your Git history, so do them when you are rea
 
 ## Not here
 
-Fixing bad data automatically, schema registries, large data (Spark, stage 07), data lineage (stage 08).
+Fixing bad data automatically, schema registries, large data (Spark), data lineage (stage 08).
