@@ -28,7 +28,7 @@ Dependencies are added per stage, when the stage starts.
 | [`05_pipelines`](05_pipelines/README.md) | Orchestration, CI, CD, continuous training, promote only if better, full loop end to end | Airflow, GitHub Actions |
 | [`06_monitoring`](06_monitoring/README.md) | Latency, errors, data drift, model drift, alerts, runbook | Prometheus, Grafana |
 | [`07_features_streaming`](07_features_streaming/README.md) | Feature store, training/serving skew, streaming data | Feast, Redis, Kafka, Docker Compose |
-| [`08_governance`](08_governance/README.md) | Model card, data and model lineage, secrets and access | Notes and checks |
+| [`08_governance`](08_governance/README.md) | Model card, data and model lineage, secrets and access | MLflow tags, Great Expectations facets, a secret scan, a role policy, OpenLineage and Marquez (optional) |
 
 ## C. Kubernetes (local kind cluster)
 
