@@ -1,0 +1,22 @@
+# The settings of the chart. Change these, not the templates.
+api:
+  image: bike-api:2           # built in stage 04, then loaded into kind (kind load docker-image)
+  pullPolicy: IfNotPresent    # kind has no registry to pull from
+  replicas: 2
+  port: 8000
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      memory: 512Mi
+
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 5
+  cpuTarget: 60               # percent of the CPU request, averaged over the pods
+
+mlflow:
+  image: ghcr.io/mlflow/mlflow:v3.18.1
+  storage: 1Gi

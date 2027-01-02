@@ -35,3 +35,4 @@ Later stages add their own tools:
 - The CI workflow in `.github/workflows/ci.yml` runs the stage tests on GitHub.
 - Stage 07 has its own environment, `.venv-07`, because Feast does not support pandas 3 yet. It runs Kafka and Redis with `docker-compose` (start the container runtime first, for example `colima start`). The README of the stage has the steps.
 - Stage 08 is plain Python, except an optional part that runs Marquez (Docker) and the Airflow OpenLineage provider in `.venv-airflow`. Its README has the steps.
+- Stage 09 needs `kubectl`, `helm` and a local kind cluster (it uses its own namespace, `mlops`). MLflow alone uses about 2 GB of memory. The README of the stage has the steps.

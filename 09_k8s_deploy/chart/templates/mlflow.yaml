@@ -1,0 +1,73 @@
+# Given: an MLflow server. Read it next to the API, and notice what is different:
+# the API keeps nothing, so its pods can be killed and copied freely. MLflow keeps its database and
+# its files, so it needs a disk that outlives the pod, and only one pod may write to it.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Release.Name }}-mlflow-data
+spec:
+  accessModes: ["ReadWriteOnce"]   # one node at a time
+  resources:
+    requests:
+      storage: {{ .Values.mlflow.storage }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-mlflow
+  labels:
+    app: {{ .Release.Name }}-mlflow
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate   # stop the old pod before starting the new one: two pods must not share the SQLite file
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}-mlflow
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}-mlflow
+    spec:
+      containers:
+        - name: mlflow
+          image: {{ .Values.mlflow.image }}
+          command:
+            - mlflow
+            - server
+            - --host=0.0.0.0
+            - --port=5000
+            - --backend-store-uri=sqlite:////data/mlflow.db
+            - --default-artifact-root=/data/artifacts
+            - --allowed-hosts=*
+            - --workers=1   # the default starts several worker processes, which is far too much memory for a laptop
+          ports:
+            - containerPort: 5000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 10
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: 100m
+              memory: 1Gi   # it really uses about 2Gi: a request that is too low misleads the scheduler
+          volumeMounts:
+            - name: data
+              mountPath: /data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: {{ .Release.Name }}-mlflow-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-mlflow
+spec:
+  selector:
+    app: {{ .Release.Name }}-mlflow
+  ports:
+    - port: 5000
+      targetPort: 5000

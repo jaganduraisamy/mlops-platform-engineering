@@ -1,0 +1,18 @@
+# A namespace is a folder inside a cluster: names are unique per namespace, and a quota can cap it.
+# This stage shares a cluster with other work, so the quota keeps the exercise from eating the machine.
+#   kubectl apply -f 09_k8s_deploy/namespace.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: mlops
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: mlops
+  namespace: mlops
+spec:
+  hard:
+    requests.cpu: "2"          # the sum of all CPU requests in the namespace
+    requests.memory: 4Gi       # the sum of all memory requests (MLflow alone asks for 1Gi)
+    pods: "12"                 # the autoscaler stops here even if you raise its maximum

@@ -1,0 +1,5 @@
+apiVersion: v2
+name: bike
+description: The bike demand API and an MLflow server
+version: 0.1.0
+appVersion: "1"

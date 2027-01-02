@@ -1,0 +1,52 @@
+# Load from INSIDE the cluster, so the Service spreads the requests over all API pods (a
+# `kubectl port-forward` sticks to one pod and would hide the balancing).
+#   kubectl apply -n mlops -f 09_k8s_deploy/loadgen.yaml     start (runs for 3 minutes, or until deleted)
+#   kubectl delete -n mlops -f 09_k8s_deploy/loadgen.yaml    stop
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: loadgen
+data:
+  loadgen.py: |
+    import json, threading, urllib.request
+
+    BODY = json.dumps({"season": 2, "yr": 1, "mnth": 6, "hr": 8, "holiday": 0, "weekday": 2, "workingday": 1,
+                       "weathersit": 1, "temp": 0.6, "atemp": 0.58, "hum": 0.5, "windspeed": 0.2}).encode()
+
+    def hammer():
+        while True:
+            request = urllib.request.Request("http://bike-api/predict", data=BODY, headers={"Content-Type": "application/json"})
+            try:
+                urllib.request.urlopen(request, timeout=5).read()
+            except Exception:
+                pass
+
+    for _ in range(8):
+        threading.Thread(target=hammer, daemon=True).start()
+    threading.Event().wait()
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: loadgen
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 180
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: loadgen
+          image: bike-api:2          # reuse the API image: it has Python, and nothing new to pull
+          imagePullPolicy: IfNotPresent
+          command: ["python", "/scripts/loadgen.py"]
+          resources:               # the cap keeps the test from starving other workloads in a shared cluster
+            requests: {cpu: 100m, memory: 64Mi}
+            limits: {cpu: 500m, memory: 128Mi}
+          volumeMounts:
+            - name: script
+              mountPath: /scripts
+      volumes:
+        - name: script
+          configMap:
+            name: loadgen
